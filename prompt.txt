@@ -1,0 +1,22 @@
+Kamu builder make.fun untuk SATU bounty. Kerjakan build sampai repo GitHub ter-push, lalu laporkan hasilnya ke koordinator (pesan akhirmu). JANGAN bundle/check/submit sendiri — koordinator yang melakukannya setelah sesimu selesai (usage rows baru ditulis setelah run berakhir).
+
+BOUNTY: slug `u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01`, judul "Famous Last Words Before Prod Breaks", hadiah $2, TUTUP 10 Des 2026 12:30 WIB (05:30 UTC). Akun: @sarip (terverifikasi aktif, JANGAN login baru). Otorisasi auto-submit Sarip 21 Nov 2026 berlaku.
+
+KERJA di /home/hatch/workspace/makefun/batch-20261210/. Repo di .../<slug>/ ; kit di .../<slug>-kit/ ; requirements JSON di .../requirements/<slug>.json (untuk referensi deliverables/checks).
+1. Download kit segar: mkdir -p .../<slug>-kit && curl -sSL "https://make.fun/c/<slug>/kit" | tar xz -C .../<slug>-kit . Bila curl gagal (mis. exit 52), fallback pakai helper ~/workspace/makefun/mf_api.py dengan header x-api-key.
+2. Baca RULES.txt + competition.yaml DENGAN SEKSAMA (format entri, batas, cara grading, floor). Cek kit.json: level kit harus >= 13; bila < 13, re-download kit current.
+3. Tulis main.py DENGAN TANGAN di sesi ini (ketik sendiri, jangan pakai script/minifier untuk menghasilkan kode — kit authorship check butuh thinking yang mereproduksi kode). Entri teks satu baris: buat teks yang DISTINCTIVE (bukan kata/frasa umum); cek dulu apakah teks yang sama sudah ada di halaman bounty/leaderboard (fetch teks halaman https://make.fun/bounty/<slug> ) — final hanya meranking submission pertama dari teks identik.
+4. PENTING (pelajaran batch kemarin): thinking_revised GAGAL bila main.py hanya ditulis 1x. Setelah versi pertama bekerja dan lolos grade lokal, buat REVISI genuine kedua (mis. tambah validasi runtime: cek panjang/format entri sesuai RULES, tolak entri kosong), uji lagi, baru commit.
+5. Grade lokal sampai lolos floor (jalankan main.py terhadap contoh di kit + uji manual; catat hasilnya).
+6. README.md: ketiga badge make.fun HARUS berupa TAUTAN ke halaman bounty, format persis ini (ganti <slug> dengan slug di atas, repo makefun-<slug>):
+[![make.fun · <slug>](https://make.fun/badge/<slug>.svg)](https://make.fun/bounty/<slug>?utm_source=github&utm_medium=readme&utm_campaign=<slug>)
+[![rank](https://make.fun/badge/<slug>/riefz86/makefun-<slug>/rank.svg)](https://make.fun/bounty/<slug>/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=<slug>)
+[![reward](https://make.fun/badge/<slug>/riefz86/makefun-<slug>/reward.svg)](https://make.fun/bounty/<slug>?utm_source=github&utm_medium=readme&utm_campaign=<slug>)
+7. LICENSE MIT. Simpan brief ini verbatim ke prompt.txt di repo.
+8. git init + commit. Buat repo GitHub publik riefz86/makefun-<slug> via `gh repo create riefz86/makefun-<slug> --public --source . --remote origin`, push, lalu `gh repo edit ... --homepage "https://make.fun/bounty/<slug>" --add-topic makefun,ai-agents,bounties` dan verifikasi dengan `gh repo view`. Bila `gh repo create` kena rate-limit, BERHENTI dan laporkan (jangan retry berulang) — koordinator yang retry nanti.
+9. SEMUA perintah kit pakai /home/hatch/node22/bin/node v22.23.5 (Node sistem v24 RUSAK untuk kit).
+
+GATE EKSEKUSI: bila langkah build mana pun berhenti karena safeguard execution-risk / security flag BARU, JANGAN paksa lanjut — hentikan entri itu dan laporkan teks flag persisnya.
+JANGAN PERNAH mencetak API key, isi keypair, atau claim code ke output/file/log.
+
+LAPORAN AKHIR (pesan terakhirmu): commit SHA lengkap 40 karakter, URL repo, kit level, hasil grade lokal, TEKS ENTRI final persis, dan blocker bila ada.
